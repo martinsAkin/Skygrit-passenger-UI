@@ -16,6 +16,7 @@ import AccommodationConfirmedPage from "./pages/AccommodationConfirmed";
 import ClaimCompensationPage from "./pages/ClaimCompensation";
 import ReviewClaimDetailsPage from "./pages/ReviewClaimDetails";
 import ClaimSubmittedPage from "./pages/ClaimSubmitted";
+import { ProtectedRoute } from "./routes/ProtectedRoute";
 
 function App() {
   const location = useLocation();
@@ -37,25 +38,27 @@ function App() {
         }
         <Routes>
           <Route path="/" element={<Login />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/alternative-flight" element={<ReviewAlternativeFlightPage />} />
-          <Route path="/alternative-flight/confirmed" element={<AlternativeFlightConfirmedPage />} />
-          <Route path="/rebook" element={<RebookOptions />} />
-          <Route path="/rebook/:flightId" element={<ReviewSelectedFlightPage />} />
-          <Route path="/rebook/:flightId/confirmed" element={<RebookingConfirmed />} />
-          <Route path="/refund" element={<RequestRefundPage />} />
-          <Route path="/refund/submitted" element={<RefundSubmittedPage />} />
-          <Route path="/refund/status" element={<RefundStatusPage />} />
+          <Route element={<ProtectedRoute />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/alternative-flight" element={<ReviewAlternativeFlightPage />} />
+              <Route path="/alternative-flight/confirmed" element={<AlternativeFlightConfirmedPage />} />
+              <Route path="/rebook" element={<RebookOptions />} />
+              <Route path="/rebook/:flightId" element={<ReviewSelectedFlightPage />} />
+              <Route path="/rebook/:flightId/confirmed" element={<RebookingConfirmed />} />
+              <Route path="/refund" element={<RequestRefundPage />} />
+              <Route path="/refund/submitted" element={<RefundSubmittedPage />} />
+              <Route path="/refund/status" element={<RefundStatusPage />} />
 
-          <Route path="/accommodation" element={<RequestAccommodationPage />} />
-          <Route path="/accommodation/confirmed" element={<AccommodationConfirmedPage />} />
+              <Route path="/accommodation" element={<RequestAccommodationPage />} />
+              <Route path="/accommodation/confirmed" element={<AccommodationConfirmedPage />} />
 
-          <Route path="/compensation" element={<ClaimCompensationPage />} />
-          <Route path="/compensation/review" element={<ReviewClaimDetailsPage />} />
-          <Route path="/compensation/submitted" element={<ClaimSubmittedPage />} />
-          <Route path="/compensation/status" element={"Compensation Status, coming soon"} />
+              <Route path="/compensation" element={<ClaimCompensationPage />} />
+              <Route path="/compensation/review" element={<ReviewClaimDetailsPage />} />
+              <Route path="/compensation/submitted" element={<ClaimSubmittedPage />} />
+              <Route path="/compensation/status" element={"Compensation Status, coming soon"} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
         </Routes>
       </main>
       </div>
