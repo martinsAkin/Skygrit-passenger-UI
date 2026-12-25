@@ -187,7 +187,7 @@ export const RebookDetails = ({ heading, selectedFlight }: RebookDetailsProps) =
             <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">Operated By</dt>
             <dd className="mt-1 flex items-center gap-1.5 font-semibold text-slate-800">
               <Building size={16} color="#0D47A1" aria-hidden="true" />
-              {selectedFlight.operatedBy ?? "aero airlines"}
+              {selectedFlight.operatedBy ?? "RwandAir"}
             </dd>
           </div>
         </dl>

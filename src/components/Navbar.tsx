@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LogOut, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
-import logo from "../assets/newLogo.svg"
+import logo from "../assets/RwandAir-Logo.webp"
 
 interface NavbarProps {
   userName: string;
