@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigate, Navigate } from "react-router-dom";
 import DashboardPage from "./pages/Dashboard";
 import Login from "./pages/Login";
 import ReviewAlternativeFlightPage from "./pages/ReviewProposedFlight";
@@ -16,7 +16,6 @@ import AccommodationConfirmedPage from "./pages/AccommodationConfirmed";
 import ClaimCompensationPage from "./pages/ClaimCompensation";
 import ReviewClaimDetailsPage from "./pages/ReviewClaimDetails";
 import ClaimSubmittedPage from "./pages/ClaimSubmitted";
-import NotFound from "./pages/NotFound";
 
 function App() {
   const location = useLocation();
@@ -58,7 +57,7 @@ function App() {
 
 
           {/* Err 404 */}
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       </div>
