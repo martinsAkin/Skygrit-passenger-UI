@@ -55,8 +55,6 @@ function App() {
           <Route path="/compensation/submitted" element={<ClaimSubmittedPage />} />
           <Route path="/compensation/status" element={"Compensation Status, coming soon"} />
 
-
-          {/* Err 404 */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
