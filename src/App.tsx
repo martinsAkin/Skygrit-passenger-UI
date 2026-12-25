@@ -16,6 +16,7 @@ import AccommodationConfirmedPage from "./pages/AccommodationConfirmed";
 import ClaimCompensationPage from "./pages/ClaimCompensation";
 import ReviewClaimDetailsPage from "./pages/ReviewClaimDetails";
 import ClaimSubmittedPage from "./pages/ClaimSubmitted";
+import NotFound from "./pages/NotFound";
 
 function App() {
   const location = useLocation();
@@ -54,6 +55,10 @@ function App() {
           <Route path="/compensation/review" element={<ReviewClaimDetailsPage />} />
           <Route path="/compensation/submitted" element={<ClaimSubmittedPage />} />
           <Route path="/compensation/status" element={"Compensation Status, coming soon"} />
+
+
+          {/* Err 404 */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       </div>
