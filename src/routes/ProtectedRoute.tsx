@@ -1,12 +1,13 @@
-import { Navigate, Outlet } from "react-router-dom";
-import Cookies from "js-cookie";
+import { Outlet } from "react-router-dom";
+// Navigate,
+// import Cookies from "js-cookie";
 
 // interface ProtectedRouteProps {
 //  children?: JSX.Element;
 // }
 
 export const ProtectedRoute = () => {
- const token = Cookies.get("token");
+//  const token = Cookies.get("token");
 
 //  if (!token) {
 //   return <Navigate to="/" replace />;
